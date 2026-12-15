@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ffefdc">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>Our Christmas Tree</title>
+  <link rel="icon" href="star.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="library" aria-hidden="true">
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="11.5" rx="3"/><path d="M7.5 10V7a4.5 4.5 0 0 1 9 0v3M12 15v2"/></symbol>
+    <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12Q12-3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  </svg>
+  <main>
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <canvas id="tree" tabindex="0" aria-label="Christmas tree. Drag or use the arrow keys to turn it. Press Enter to open a photo, or Home to reset the view."></canvas>
+    <canvas id="snow" aria-hidden="true"></canvas>
+    <form id="gate" autocomplete="off" novalidate>
+      <div class="password">
+        <svg><use href="#lock"/></svg>
+        <input id="pass" type="password" aria-label="Password" placeholder="Enter your password" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="128" required>
+        <button id="visible" type="button" aria-label="Show password" aria-pressed="false"><svg><use href="#eye"/></svg></button>
+        <button id="enter" class="primary" aria-label="Unlock tree"><svg><use href="#arrow"/></svg></button>
+      </div>
+      <p id="warning" role="alert"></p>
+    </form>
+    <button id="lockBtn" hidden aria-label="Lock tree" title="Lock tree"><svg><use href="#lock"/></svg></button>
+    <button id="view" class="sr" hidden>View photos</button>
+    <div id="fallback" hidden><p>Open this page in a browser with WebGL 2 to see the tree.</p></div>
+  </main>
+  <dialog id="gallery" aria-label="Photo viewer">
+    <button class="dismiss" aria-label="Close"><svg><use href="#close"/></svg></button>
+    <figure>
+      <img id="bigPhoto" alt="">
+      <figcaption id="caption"></figcaption>
+    </figure>
+    <div class="navigation">
+      <button aria-label="Previous photo" id="prev"><svg class="back"><use href="#chevron"/></svg></button>
+      <span id="counter" aria-live="polite"></span>
+      <button aria-label="Next photo" id="next"><svg><use href="#chevron"/></svg></button>
+    </div>
+  </dialog>
+  <noscript>Turn on JavaScript to see this tree.</noscript>
+</body>
+</html>
